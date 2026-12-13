@@ -6,7 +6,6 @@ brew "gnu-sed"
 brew "gnu-tar"
 brew "wget"
 brew "jq"
-brew "yq"
 brew "htop"
 brew "ncdu"
 brew "tmux"
@@ -22,69 +21,20 @@ brew "zoxide"
 brew "git-delta"
 brew "tldr"
 
-# Linters & formatters
-brew "shellcheck"
-brew "shfmt"
-brew "gitleaks"
-brew "trivy"
-
-# Version manager
+# Version manager (CLI tools, runtimes, and build tools are in mise.toml)
 brew "mise"
 
 # Cloud & infrastructure
-brew "awscli"
 brew "ansible"
-brew "opentofu"
-brew "hashicorp/tap/terraform", trusted: true
-brew "terragrunt"
-cask "terraform-linters/tap/tflint", trusted: true
-brew "hashicorp/tap/packer", trusted: true
-brew "atmos"
 cask "session-manager-plugin"
 
 # Kubernetes
-brew "kubectl"
-brew "kubectl-cnpg"
-brew "kubectl-tree"
-brew "stern"
-brew "kubectx"
-brew "kustomize"
-brew "k9s"
-brew "k3d"
-brew "kind"
-brew "helm"
-brew "cmctl"
-brew "kubeseal"
-brew "istioctl"
-brew "argocd"
-brew "kubescape"
-brew "ko"
 cask "headlamp"
-
-# Testing & API tooling
-brew "k6"
-brew "spectral-cli"
-brew "prism-cli"
 
 # AI / agents
 brew "ollama"
-brew "pi-coding-agent"
-brew "anomalyco/tap/opencode", trusted: true
 cask "claude-code@latest"
-cask "codex"
-cask "antigravity-cli"
 cask "chatgpt"
-
-# Go tooling
-brew "mage"
-brew "golangci-lint"
-brew "sqlc"
-brew "goreleaser"
-
-# Python tooling
-brew "uv"
-
-# Language runtimes and build tools are managed by mise in install.sh
 
 # IDEs & editors
 cask "visual-studio-code"

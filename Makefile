@@ -4,7 +4,7 @@ help:
 	@echo "Usage: make <target>"
 	@echo ""
 	@echo "Targets:"
-	@echo "  tools      Install Homebrew packages"
+	@echo "  tools      Install Homebrew packages and mise tools"
 	@echo "  ghostty    Configure Ghostty"
 	@echo "  zsh        Install oh-my-zsh and zsh config"
 	@echo "  docker     Configure Docker"

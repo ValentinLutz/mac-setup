@@ -10,7 +10,7 @@ This project is organized into modular configuration sections, each handling a s
 
 | Module | Purpose |
 |--------|---------|
-| **01_tools** | Installs essential development tools via Homebrew |
+| **01_tools** | Installs development tools via Homebrew and mise |
 | **02_ghostty** | Configures Ghostty terminal emulator with custom settings |
 | **03_zsh** | Sets up Zsh shell with oh-my-zsh framework and custom configuration |
 | **04_docker** | Installs and configures Docker for containerization |
@@ -56,11 +56,14 @@ make zsh
 ## Module Details
 
 ### 01_tools
-Installs core development tools via Homebrew based on the `brewfile` manifest.
+Installs apps and shell utilities via Homebrew from `brewfile`, and versioned CLI tools, language runtimes, and build tools via mise from `mise.toml`.
 
-**What it installs:** Check `01_tools/brewfile` for the complete list of packages.
+**What it does:**
+- Installs everything in `01_tools/brewfile`, including mise itself
+- Backs up `~/.config/mise/config.toml` and replaces it with `mise.toml`
+- Runs `mise install` for every tool in `mise.toml`
 
-Language runtimes and build tools are installed globally through mise. This includes Go, Rust, Python, Node.js LTS, Bun, Java, Maven, and Gradle.
+To pin a tool to an older version, change its entry in `mise.toml` (for example `agy = "1.5.29"`) and run `make tools` again. Edits made with `mise use --global` only change the local copy and are overwritten on the next run.
 
 ### 02_ghostty
 Installs the Ghostty terminal and applies the provided configuration (`config`) to `~/.config/ghostty/config`. An existing configuration is backed up first.
@@ -135,7 +138,8 @@ Installation scripts create timestamped backups before overwriting existing conf
 
 Each module contains configuration files that you can customize before installation:
 
-- `01_tools/brewfile` - List of Homebrew packages
+- `01_tools/brewfile` - Homebrew apps and shell utilities
+- `01_tools/mise.toml` - Global mise tools and their versions
 - `02_ghostty/config` - Ghostty terminal configuration
 - `03_zsh/.zshrc` - Zsh shell configuration
 - `04_docker/docker.config.json` - Base Docker CLI configuration

@@ -1,0 +1,64 @@
+[tools]
+# Language runtimes & build tools
+go = "latest"
+rust = "latest"
+python = "latest"
+node = "lts"
+bun = "latest"
+java = "temurin"
+maven = "latest"
+gradle = "latest"
+
+# Linters & formatters
+shellcheck = "latest"
+shfmt = "latest"
+gitleaks = "latest"
+trivy = "latest"
+yq = "latest"
+
+# Cloud & infrastructure
+awscli = "latest"
+opentofu = "latest"
+terraform = "latest"
+terragrunt = "latest"
+tflint = "latest"
+packer = "latest"
+atmos = "latest"
+
+# Kubernetes
+kubectl = "latest"
+stern = "latest"
+kubectx = "latest"
+kustomize = "latest"
+k9s = "latest"
+k3d = "latest"
+kind = "latest"
+helm = "latest"
+cmctl = "latest"
+kubeseal = "latest"
+istioctl = "latest"
+argocd = "latest"
+ko = "latest"
+"aqua:ahmetb/kubectl-tree" = "latest"
+"aqua:cloudnative-pg/cloudnative-pg/kubectl-cnpg" = "latest"
+"aqua:kubescape/kubescape" = "latest"
+
+# Testing & API tooling
+k6 = "latest"
+spectral = "latest"
+"npm:@stoplight/prism-cli" = "latest"
+
+# AI / agents
+opencode = "latest"
+codex = "latest"
+agy = "latest"
+pi = "latest"
+
+# Go tooling
+mage = "latest"
+golangci-lint = "latest"
+sqlc = "latest"
+goreleaser = "latest"
+
+# Python tooling
+uv = "latest"
