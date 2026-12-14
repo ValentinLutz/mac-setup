@@ -20,7 +20,20 @@ fi
 
 mkdir -p "$docker_config_folder"
 echo "Updating docker config ${docker_config_file}"
-cp "$SCRIPT_DIR/docker.config.json" "$docker_config_file"
+if [ -f "$docker_config_file" ]; then
+	tmp_docker_config=$(mktemp "${docker_config_folder}/config.json.XXXXXX")
+	trap 'rm -f "${tmp_docker_config:-}"' EXIT
+	jq -s '
+		(.[0] // {}) as $cur |
+		.[1] as $base |
+		$base
+		| .auths = (($cur.auths // {}) | with_entries(.value = {}))
+		| if ($cur.currentContext? != null) then .currentContext = $cur.currentContext else . end
+	' "$docker_config_file" "$SCRIPT_DIR/docker.config.json" > "$tmp_docker_config"
+	mv "$tmp_docker_config" "$docker_config_file"
+else
+	cp "$SCRIPT_DIR/docker.config.json" "$docker_config_file"
+fi
 
 if [ -f "$colima_template_file" ]; then
 	mkdir -p "$backup_dir"

@@ -4,6 +4,7 @@ disk: 64
 
 vmType: vz
 rosetta: false
+sshConfig: false
 
 runtime: docker
 
