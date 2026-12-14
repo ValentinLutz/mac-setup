@@ -18,6 +18,7 @@ This project is organized into modular configuration sections, each handling a s
 | **06_ssh** | SSH key setup and configuration for secure connections |
 | **07_aws** | AWS CLI SSO profile configuration |
 | **08_agents** | Deploys the shared agent instruction file and skills to Claude Code, Codex, opencode, pi, and Antigravity |
+| **09_macos** | Configures macOS defaults (Keyboard, Finder, Dock, Screenshots) and enables Touch ID for `sudo` |
 
 ## Pre-requisites
 
@@ -43,6 +44,7 @@ make git
 make ssh
 make aws
 make agents
+make macos
 ```
 
 ### Option 2: Install Specific Module
@@ -130,6 +132,20 @@ Deploys a single shared agent instruction file and common skills to multiple cod
 - Installs Claude Code `settings.json`, opencode `opencode.json`, and Codex `config.toml`
 - Installs shared skills globally for Claude Code, opencode, pi, Codex, and Antigravity
 
+### 09_macos
+Applies macOS defaults and enables Touch ID authentication for `sudo`.
+
+**What it does:**
+- Enables Dark Mode and disables wallpaper tinting in windows
+- Configures faster keyboard repeat, disables smart substitutions and auto-correct, enables full keyboard dialog navigation (leaving press-and-hold untouched), and swaps Control and Command on the built-in Apple Silicon keyboard (`0-0-0`)
+- Enables trackpad tap to click and linear mouse tracking (`scaling = 0.6875`)
+- Expands save and print dialogs by default
+- Configures Finder to show hidden files, all file extensions, path bar, and status bar, default to list view, search the current folder, sort folders first, auto-remove Trash items after 30 days, and avoid writing `.DS_Store` files on network and USB volumes
+- Auto-hides the Dock, sets icon size to `48`, uses the `scale` minimize effect, hides recent apps, groups windows by app in Mission Control, stops Spaces from rearranging or switching on app activation, and removes tiled window margins
+- Saves PNG screenshots to `~/Downloads`
+- Enables Touch ID for `sudo` via `/etc/pam.d/sudo_local` (prompts for `sudo` once if not already configured, and backs up any existing `sudo_local` file)
+- Restarts Finder, Dock, and SystemUIServer (log out and back in for keyboard changes to take effect)
+
 ## Backups
 
 Installation scripts create timestamped backups before overwriting existing configuration files. Backups are stored in a `backups/` folder next to each install script, for example `03_zsh/backups/<timestamp>/`. These folders are gitignored, so backups stay local and are never committed.
@@ -150,6 +166,7 @@ Each module contains configuration files that you can customize before installat
 - `06_ssh/config` - SSH client configuration
 - `07_aws/config` - AWS CLI SSO profile configuration
 - `08_agents/AGENTS.md` - Shared agent instructions deployed to Claude Code, Codex, opencode, pi, and Antigravity
+- `09_macos/install.sh` - macOS defaults and Touch ID for `sudo` configuration
 
 ## Troubleshooting
 

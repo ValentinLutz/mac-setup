@@ -1,4 +1,4 @@
-.PHONY: help tools ghostty zsh docker git ssh aws agents
+.PHONY: help tools ghostty zsh docker git ssh aws agents macos
 
 help:
 	@echo "Usage: make <target>"
@@ -12,6 +12,7 @@ help:
 	@echo "  ssh        Configure SSH"
 	@echo "  aws        Configure AWS SSO"
 	@echo "  agents     Install shared agent config and skills"
+	@echo "  macos      Configure macOS settings and Touch ID for sudo"
 
 tools:
 	bash 01_tools/install.sh
@@ -36,3 +37,6 @@ aws:
 
 agents:
 	bash 08_agents/install.sh
+
+macos:
+	bash 09_macos/install.sh
