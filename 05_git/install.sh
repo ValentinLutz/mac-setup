@@ -27,5 +27,6 @@ echo "Updating git config ${git_config_file}"
 cp "$SCRIPT_DIR/.gitconfig" "${git_config_file}"
 
 echo "Updating default git config ${git_configs_folder}"
+rm -rf "$git_configs_folder"
 mkdir -p "$git_configs_folder"
-cp -Rp "$SCRIPT_DIR/.gitconfigs/" "$git_configs_folder"
+cp -Rp "$SCRIPT_DIR/.gitconfigs/." "$git_configs_folder"
