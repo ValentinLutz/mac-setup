@@ -78,7 +78,7 @@ Installs oh-my-zsh and applies custom Zsh configuration.
 - Provides instructions to reload configuration
 
 ### 04_docker
-Installs the Docker CLI, Colima, and supporting container tools. The installer backs up any existing `~/.docker/config.json` and replaces it with `docker.config.json`, which stores registry credentials in the macOS Keychain via `docker-credential-osxkeychain` and adds the Homebrew CLI plugin directory. Run `docker login <registry>` again after installation to move credentials into the Keychain.
+Installs the Docker CLI, Colima, and supporting container tools. The installer backs up any existing `~/.docker/config.json` and merges `docker.config.json` into it (preserving the active Docker context and logged-in registry keys while clearing any plaintext auth tokens), storing registry credentials in the macOS Keychain via `docker-credential-osxkeychain` and adding the Homebrew CLI plugin directory. Run `docker login <registry>` again after installation if migrating from plaintext credentials into the Keychain.
 
 It also backs up and replaces `~/.colima/_templates/default.yaml` with `colima.yaml`, which Colima applies to every new instance.
 
@@ -108,10 +108,10 @@ Provides instructions for SSH key setup and configuration.
 
 **Steps:**
 1. Create SSH keys (see `06_ssh/README.md`)
-2. Add keys to GitHub, servers, etc.
-3. Run `install.sh` to configure SSH client settings
+2. Add the key to GitHub
+3. Run `make ssh` to configure SSH client settings
 
-The installed SSH configuration scopes the GitHub key to `github.com`, adds it to the SSH agent, and stores its passphrase in the macOS Keychain.
+The installed SSH configuration includes `~/.ssh/config.d/*` for machine-local hosts, scopes the GitHub key to `github.com`, adds it to the SSH agent, and stores its passphrase in the macOS Keychain.
 
 ### 07_aws
 Configures AWS CLI SSO profiles for the dev, prod, and root accounts.
