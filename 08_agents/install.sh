@@ -48,12 +48,6 @@ backup_file "$claude_settings_file" "claude.settings.json"
 echo "Updating ${claude_settings_file}"
 cp "$SCRIPT_DIR/claude/settings.json" "${claude_settings_file}"
 
-# Update Claude Code status line script
-claude_statusline_file="$claude_home/statusline-command.sh"
-backup_file "$claude_statusline_file" "claude.statusline-command.sh"
-echo "Updating ${claude_statusline_file}"
-cp "$SCRIPT_DIR/claude/statusline-command.sh" "${claude_statusline_file}"
-
 # Update pi AGENTS.md
 pi_agents_file="$pi_home/AGENTS.md"
 backup_file "$pi_agents_file" "pi.AGENTS.md"

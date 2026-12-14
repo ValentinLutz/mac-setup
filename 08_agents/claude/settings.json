@@ -22,10 +22,6 @@
       "ShareOnboardingGuide"
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline-command.sh\""
-  },
   "feedbackSurveyRate": 0,
   "env": {
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "85"
