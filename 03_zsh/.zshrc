@@ -1,3 +1,5 @@
+typeset -U path fpath
+
 # Path to oh-my-zsh installation
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -5,12 +7,13 @@ ZSH_THEME="robbyrussell"
 
 # Homebrew configuration
 export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
-HOMEBREW_PREFIX="$(brew --prefix)"
-FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:${FPATH}"
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
 plugins=(git)
 
-source "$HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
 source "$ZSH/oh-my-zsh.sh"
 
 # History configuration
@@ -19,14 +22,13 @@ setopt HIST_IGNORE_SPACE
 source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # mise configuration
-export PATH="$HOME/.local/share/mise/shims:$PATH"
 eval "$(mise activate zsh)"
 
 # Go configuration
-export PATH="$PATH:$(go env GOPATH)/bin"
+path+=("${GOPATH:-$HOME/go}/bin")
 
 # Python configuration
-export PATH="$PATH:$HOME/.local/bin"
+path+=("$HOME/.local/bin")
 
 # fzf configuration
 source <(fzf --zsh)
