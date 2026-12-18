@@ -5,3 +5,6 @@
 [core]
     autocrlf = false
     hooksPath = ~/.gitconfigs/default/hooks
+
+[worktree]
+    useRelativePaths = true
