@@ -1,12 +1,12 @@
-.PHONY: help tools ghostty zsh docker git ssh aws agents macos
+.PHONY: help tools ghostty shell docker git ssh aws agents macos
 
 help:
 	@echo "Usage: make <target>"
 	@echo ""
 	@echo "Targets:"
 	@echo "  tools      Install Homebrew packages and mise tools"
-	@echo "  ghostty    Configure Ghostty"
-	@echo "  zsh        Install oh-my-zsh and zsh config"
+	@echo "  ghostty    Configure Ghostty terminal"
+	@echo "  shell      Configure Bash with Starship and completions"
 	@echo "  docker     Configure Docker"
 	@echo "  git        Configure Git"
 	@echo "  ssh        Configure SSH"
@@ -20,8 +20,8 @@ tools:
 ghostty:
 	bash 02_ghostty/install.sh
 
-zsh:
-	bash 03_zsh/install.sh
+shell:
+	bash 03_shell/install.sh
 
 docker:
 	bash 04_docker/install.sh

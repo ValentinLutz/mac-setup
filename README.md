@@ -12,7 +12,7 @@ This project is organized into modular configuration sections, each handling a s
 |--------|---------|
 | **01_tools** | Installs development tools via Homebrew and mise |
 | **02_ghostty** | Configures Ghostty terminal emulator with custom settings |
-| **03_zsh** | Sets up Zsh shell with oh-my-zsh framework and custom configuration |
+| **03_shell** | Sets Homebrew Bash as the default shell with Starship, completion, and history search |
 | **04_docker** | Installs and configures Docker for containerization |
 | **05_git** | Configures Git with custom settings and commit hooks |
 | **06_ssh** | SSH key setup and configuration for secure connections |
@@ -38,7 +38,7 @@ Run each module target in the recommended order:
 ```bash
 make tools
 make ghostty
-make zsh
+make shell
 make docker
 make git
 make ssh
@@ -52,7 +52,7 @@ make macos
 Run the matching target (see `make help` for the full list):
 
 ```bash
-make zsh
+make shell
 ```
 
 ## Module Details
@@ -68,16 +68,16 @@ Installs apps and shell utilities via Homebrew from `brewfile`, and versioned CL
 To pin a tool to an older version, change its entry in `mise.toml` (for example `agy = "1.5.29"`) and run `make tools` again. Edits made with `mise use --global` only change the local copy and are overwritten on the next run.
 
 ### 02_ghostty
-Installs the Ghostty terminal and applies the provided configuration (`config`) to `~/.config/ghostty/config`. An existing configuration is backed up first.
+Installs the Ghostty terminal and applies the provided configuration (`config`) to `~/.config/ghostty/config`. Ghostty inherits the user's default macOS login shell (Homebrew Bash). An existing configuration is backed up first.
 
-### 03_zsh
-Installs oh-my-zsh and applies custom Zsh configuration.
+### 03_shell
+Sets Homebrew Bash as the default macOS login shell and configures interactive Bash with Starship, `bash-completion@2`, `fzf`, `zoxide`, and readline history search.
 
 **What it does:**
-- Installs oh-my-zsh framework
-- Backs up existing `~/.zshrc` with timestamp
-- Replaces with custom `.zshrc` configuration
-- Provides instructions to reload configuration
+- Installs Homebrew Bash, `bash-completion@2`, and Starship
+- Backs up existing `~/.bash_profile`, `~/.bashrc`, and `~/.inputrc` with a timestamp
+- Installs custom `.bash_profile`, `.bashrc`, and `.inputrc` configurations
+- Registers Homebrew Bash in `/etc/shells` and sets it as the default login shell with `sudo chsh` (log out and back in for GUI apps and agents to inherit the new default shell)
 
 ### 04_docker
 Installs the Docker CLI, Colima, and supporting container tools. The installer backs up any existing `~/.docker/config.json` and merges `docker.config.json` into it (preserving the active Docker context and logged-in registry keys while clearing any plaintext auth tokens), storing registry credentials in the macOS Keychain via `docker-credential-osxkeychain` and adding the Homebrew CLI plugin directory. Run `docker login <registry>` again after installation if migrating from plaintext credentials into the Keychain.
@@ -148,7 +148,7 @@ Applies macOS defaults and enables Touch ID authentication for `sudo`.
 
 ## Backups
 
-Installation scripts create timestamped backups before overwriting existing configuration files. Backups are stored in a `backups/` folder next to each install script, for example `03_zsh/backups/<timestamp>/`. These folders are gitignored, so backups stay local and are never committed.
+Installation scripts create timestamped backups before overwriting existing configuration files. Backups are stored in a `backups/` folder next to each install script, for example `03_shell/backups/<timestamp>/`. These folders are gitignored, so backups stay local and are never committed.
 
 ## Customization
 
@@ -157,7 +157,9 @@ Each module contains configuration files that you can customize before installat
 - `01_tools/brewfile` - Homebrew apps and shell utilities
 - `01_tools/mise.toml` - Global mise tools and their versions
 - `02_ghostty/config` - Ghostty terminal configuration
-- `03_zsh/.zshrc` - Zsh shell configuration
+- `03_shell/.bash_profile` - Bash login profile (sources `~/.bashrc`)
+- `03_shell/.bashrc` - Bash environment, PATH, completion, fzf, zoxide, and Starship configuration
+- `03_shell/.inputrc` - Readline completion and Up/Down history prefix search configuration
 - `04_docker/docker.config.json` - Base Docker CLI configuration
 - `04_docker/colima.yaml` - Colima VM template applied to new instances
 - `05_git/.gitconfig` - Git global configuration and per-directory identity rules
@@ -175,9 +177,9 @@ Each module contains configuration files that you can customize before installat
 - Check internet connection
 - Run `brew doctor` to diagnose issues
 
-### Zsh Configuration Doesn't Load
-- Manually reload: `source ~/.zshrc`
-- Check that oh-my-zsh installed correctly: `ls ~/.oh-my-zsh`
+### Bash Configuration Doesn't Load
+- Manually reload: `source ~/.bashrc`
+- Check your login shell: `dscl . -read "/Users/$(id -un)" UserShell`
 
 ### Git Hooks Not Working
 - Ensure hooks are executable: `chmod +x ~/.gitconfigs/default/hooks/*`
