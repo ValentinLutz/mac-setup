@@ -11,6 +11,15 @@ pi_home="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 codex_home="${CODEX_HOME:-$HOME/.codex}"
 antigravity_home="$HOME/.gemini"
 
+skills_source_dir=""
+if [ -n "${AGENTS_SKILLS_SOURCE_DIR:-}" ]; then
+	if [ ! -d "$AGENTS_SKILLS_SOURCE_DIR" ]; then
+		echo "Error: AGENTS_SKILLS_SOURCE_DIR is not an existing directory: ${AGENTS_SKILLS_SOURCE_DIR}" >&2
+		exit 1
+	fi
+	skills_source_dir="$(cd -- "$AGENTS_SKILLS_SOURCE_DIR" && pwd)"
+fi
+
 mkdir -p "$opencode_home" "$claude_home" "$pi_home" "$codex_home" "$antigravity_home"
 
 backup_file() {
@@ -72,6 +81,13 @@ echo "Updating ${antigravity_gemini_file}"
 cp "$SCRIPT_DIR/AGENTS.md" "${antigravity_gemini_file}"
 
 # Install shared skills globally for supported agents.
-mise exec -- npx -y skills@1.9.0 remove --all -g
-mise exec -- npx -y skills@1.9.0 add anthropics/skills#main --skill skill-creator -g -a claude-code -a opencode -a pi -a codex -a antigravity -y
-mise exec -- npx -y skills@1.9.0 add monkescience/skills#main -g -a claude-code -a opencode -a pi -a codex -a antigravity -y
+skills_cmd=(mise exec -- npx -y skills@1.9.0)
+skills_agent_args=(-g -a claude-code -a opencode -a pi -a codex -a antigravity -y)
+
+"${skills_cmd[@]}" remove --all -g
+if [ -n "$skills_source_dir" ]; then
+	"${skills_cmd[@]}" add "$skills_source_dir" --skill '*' "${skills_agent_args[@]}"
+else
+	"${skills_cmd[@]}" add anthropics/skills#main --skill skill-creator "${skills_agent_args[@]}"
+	"${skills_cmd[@]}" add monkescience/skills#main "${skills_agent_args[@]}"
+fi
