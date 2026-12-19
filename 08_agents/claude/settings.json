@@ -6,7 +6,6 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true
   },
-  "model": "claude-opus-5-5",
   "outputStyle": "Concise",
   "permissions": {
     "defaultMode": "auto",
