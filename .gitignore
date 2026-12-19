@@ -4,3 +4,8 @@
 .DS_Store
 
 .idea
+
+.env
+.env.*
+*.key
+*.pem
