@@ -35,7 +35,7 @@ Use a separate Ed25519 key per host or service instead of reusing `~/.ssh/github
     ```shell
     mkdir -p ~/.ssh/config.d
     chmod 700 ~/.ssh/config.d
-    cat <<'EOF' > ~/.ssh/config.d/myserver
+    cat <<'EOF' > ~/.ssh/config.d/myserver.conf
     Host myserver
         HostName myserver.example.com
         User vlutz
@@ -44,5 +44,5 @@ Use a separate Ed25519 key per host or service instead of reusing `~/.ssh/github
         AddKeysToAgent yes
         UseKeychain yes
     EOF
-    chmod 600 ~/.ssh/config.d/myserver
+    chmod 600 ~/.ssh/config.d/myserver.conf
     ```
