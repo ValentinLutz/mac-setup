@@ -44,3 +44,20 @@ fi
 mkdir -p "$colima_template_folder"
 echo "Updating colima template ${colima_template_file}"
 cp "$SCRIPT_DIR/colima.yaml" "$colima_template_file"
+
+prune_backups() {
+	local backups_root="$SCRIPT_DIR/backups"
+	local keep=5
+	local count=0
+	local entry
+
+	[ -d "$backups_root" ] || return 0
+	while IFS= read -r entry; do
+		count=$((count + 1))
+		if [ "$count" -gt "$keep" ]; then
+			rm -rf "$entry"
+		fi
+	done < <(find "$backups_root" -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]' | LC_ALL=C sort -r)
+}
+
+prune_backups

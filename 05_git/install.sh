@@ -30,3 +30,20 @@ echo "Updating default git config ${git_configs_folder}"
 rm -rf "$git_configs_folder"
 mkdir -p "$git_configs_folder"
 cp -Rp "$SCRIPT_DIR/.gitconfigs/." "$git_configs_folder"
+
+prune_backups() {
+	local backups_root="$SCRIPT_DIR/backups"
+	local keep=5
+	local count=0
+	local entry
+
+	[ -d "$backups_root" ] || return 0
+	while IFS= read -r entry; do
+		count=$((count + 1))
+		if [ "$count" -gt "$keep" ]; then
+			rm -rf "$entry"
+		fi
+	done < <(find "$backups_root" -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]' | LC_ALL=C sort -r)
+}
+
+prune_backups

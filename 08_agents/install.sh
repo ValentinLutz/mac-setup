@@ -80,6 +80,21 @@ backup_file "$antigravity_gemini_file" "antigravity.GEMINI.md"
 echo "Updating ${antigravity_gemini_file}"
 cp "$SCRIPT_DIR/AGENTS.md" "${antigravity_gemini_file}"
 
+prune_backups() {
+	local backups_root="$SCRIPT_DIR/backups"
+	local keep=5
+	local count=0
+	local entry
+
+	[ -d "$backups_root" ] || return 0
+	while IFS= read -r entry; do
+		count=$((count + 1))
+		if [ "$count" -gt "$keep" ]; then
+			rm -rf "$entry"
+		fi
+	done < <(find "$backups_root" -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]' | LC_ALL=C sort -r)
+}
+
 # Install shared skills globally for supported agents.
 skills_cmd=(mise exec -- npx -y skills@1.9.0)
 skills_agent_args=(-g -a claude-code -a opencode -a pi -a codex -a antigravity -y)
@@ -91,3 +106,5 @@ else
 	"${skills_cmd[@]}" add anthropics/skills#main --skill skill-creator "${skills_agent_args[@]}"
 	"${skills_cmd[@]}" add monkescience/skills#main "${skills_agent_args[@]}"
 fi
+
+prune_backups
