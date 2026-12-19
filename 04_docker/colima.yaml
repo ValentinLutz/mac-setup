@@ -9,7 +9,7 @@ sshConfig: false
 runtime: docker
 
 mounts:
-  - location: "~"
+  - location: "~/Projects"
     writable: true
 
 docker:
