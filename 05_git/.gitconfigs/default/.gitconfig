@@ -5,6 +5,28 @@
 [core]
     autocrlf = false
     hooksPath = ~/.gitconfigs/default/hooks
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+
+[merge]
+    conflictStyle = zdiff3
+
+[diff]
+    algorithm = histogram
+
+[fetch]
+    prune = true
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
 
 [worktree]
     useRelativePaths = true
