@@ -101,7 +101,7 @@ Configures Git with custom global settings and local repository hooks.
 **What it does:**
 - Backs up existing `~/.gitconfig` and `~/.gitconfigs/`
 - Installs global Git configuration
-- Installs Git hooks (including pre-commit message hooks)
+- Installs Git hooks (including `commit-msg` hooks)
 - Commit hook file: `05_git/.gitconfigs/default/hooks/commit-msg`
 - Applies directory-based identity: repos under `~/Projects/monkescience/` and `~/Projects/valentinlutz/` get their own `user` config, everything else under `~/Projects/` uses the default. Core settings and hooks are shared from the default config
 
@@ -113,7 +113,7 @@ Provides instructions for SSH key setup and configuration.
 2. Add the key to GitHub
 3. Run `make ssh` to configure SSH client settings
 
-The installed SSH configuration includes `~/.ssh/config.d/*` for machine-local hosts, scopes the GitHub key to `github.com`, adds it to the SSH agent, and stores its passphrase in the macOS Keychain.
+The installed SSH configuration includes `~/.ssh/config.d/*.conf` for machine-local hosts, scopes the GitHub key to `github.com`, adds it to the SSH agent, and stores its passphrase in the macOS Keychain.
 
 ### 07_aws
 Configures AWS CLI SSO profiles for the dev, prod, and root accounts.
@@ -140,7 +140,7 @@ Applies macOS defaults and enables Touch ID authentication for `sudo`.
 - Configures faster keyboard repeat, disables smart substitutions and auto-correct, enables full keyboard dialog navigation (leaving press-and-hold untouched), and swaps Control and Command on the built-in Apple Silicon keyboard (`0-0-0`)
 - Enables trackpad tap to click and linear mouse tracking (`scaling = 0.6875`)
 - Expands save and print dialogs by default
-- Configures Finder to show hidden files, all file extensions, path bar, and status bar, default to list view, search the current folder, sort folders first, auto-remove Trash items after 30 days, and avoid writing `.DS_Store` files on network and USB volumes
+- Configures Finder to show hidden files, all file extensions, path bar, and status bar, default to list view, search the current folder, sort folders first, disable the file extension change warning, auto-remove Trash items after 30 days, and avoid writing `.DS_Store` files on network and USB volumes
 - Auto-hides the Dock, sets icon size to `48`, uses the `scale` minimize effect, hides recent apps, groups windows by app in Mission Control, stops Spaces from rearranging or switching on app activation, and removes tiled window margins
 - Saves PNG screenshots to `~/Downloads`
 - Enables Touch ID for `sudo` via `/etc/pam.d/sudo_local` (prompts for `sudo` once if not already configured, and backs up any existing `sudo_local` file)
@@ -148,7 +148,7 @@ Applies macOS defaults and enables Touch ID authentication for `sudo`.
 
 ## Backups
 
-Installation scripts create timestamped backups before overwriting existing configuration files. Backups are stored in a `backups/` folder next to each install script, for example `03_shell/backups/<timestamp>/`. These folders are gitignored, so backups stay local and are never committed.
+Installation scripts create timestamped backups before overwriting existing configuration files. Backups are stored in a `backups/` folder next to each install script, for example `03_shell/backups/<timestamp>/`. Each install script keeps the 5 newest backups and prunes older ones. These folders are gitignored, so backups stay local and are never committed.
 
 ## Customization
 
