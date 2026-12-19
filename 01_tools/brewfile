@@ -1,5 +1,4 @@
 # Shell & CLI utilities
-brew "bash"
 brew "coreutils"
 brew "grep"
 brew "gnu-sed"
