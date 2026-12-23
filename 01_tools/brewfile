@@ -32,7 +32,6 @@ cask "headlamp"
 
 # AI / agents
 brew "ollama"
-cask "claude-code@latest"
 cask "chatgpt"
 
 # IDEs & editors

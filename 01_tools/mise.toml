@@ -5,7 +5,7 @@ rust = "latest"
 python = "latest"
 node = "lts"
 bun = "latest"
-java = "temurin"
+java = "temurin-25"
 maven = "latest"
 gradle = "latest"
 
@@ -49,6 +49,7 @@ spectral = "latest"
 "npm:@stoplight/prism-cli" = "latest"
 
 # AI / agents
+claude = "latest"
 opencode = "latest"
 codex = "latest"
 agy = "latest"
