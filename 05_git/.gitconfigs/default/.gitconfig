@@ -4,8 +4,11 @@
 
 [core]
     autocrlf = false
-    hooksPath = ~/.gitconfigs/default/hooks
     pager = delta
+
+[hook "conventional-commits"]
+    event = commit-msg
+    command = ~/.gitconfigs/default/hooks/commit-msg
 
 [interactive]
     diffFilter = delta --color-only

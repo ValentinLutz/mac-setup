@@ -101,8 +101,7 @@ Configures Git with custom global settings and local repository hooks.
 **What it does:**
 - Backs up existing `~/.gitconfig` and `~/.gitconfigs/`
 - Installs global Git configuration
-- Installs Git hooks (including `commit-msg` hooks)
-- Commit hook file: `05_git/.gitconfigs/default/hooks/commit-msg`
+- Registers `05_git/.gitconfigs/default/hooks/commit-msg` as a config-based hook (requires Git 2.54 or newer), so it runs alongside each repo's own hooks
 - Applies directory-based identity: repos under `~/Projects/monkescience/` and `~/Projects/valentinlutz/` get their own `user` config, everything else under `~/Projects/` uses the default. Core settings and hooks are shared from the default config
 
 ### 06_ssh
@@ -183,4 +182,5 @@ Each module contains configuration files that you can customize before installat
 
 ### Git Hooks Not Working
 - Ensure hooks are executable: `chmod +x ~/.gitconfigs/default/hooks/*`
-- Check Git configuration: `git config --list`
+- Check that Git is 2.54 or newer: `git --version`
+- List active hooks from inside a repo under `~/Projects/`: `git hook list commit-msg`
