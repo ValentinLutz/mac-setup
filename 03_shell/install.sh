@@ -2,6 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/../lib/backup.sh"
 
 timestamp=$(date +"%Y%m%d_%H%M%S")
 backup_dir="$SCRIPT_DIR/backups/${timestamp}"
@@ -17,17 +19,6 @@ cleanup() {
 }
 trap cleanup EXIT
 
-backup_file() {
-	local source_file=$1
-	local backup_name=$2
-
-	if [ -f "$source_file" ]; then
-		mkdir -p "$backup_dir"
-		echo "Creating backup of ${source_file} in ${backup_dir}"
-		cp -p "$source_file" "$backup_dir/$backup_name"
-	fi
-}
-
 brew bundle install --file="$SCRIPT_DIR/brewfile" --verbose
 
 homebrew_prefix="$(brew --prefix)"
@@ -37,15 +28,15 @@ if [ ! -x "$bash_path" ]; then
 	exit 1
 fi
 
-backup_file "$bash_profile_file" ".bash_profile"
+backup_file "$bash_profile_file" "$backup_dir/.bash_profile"
 echo "Updating bash profile ${bash_profile_file}"
 cp "$SCRIPT_DIR/.bash_profile" "${bash_profile_file}"
 
-backup_file "$bashrc_file" ".bashrc"
+backup_file "$bashrc_file" "$backup_dir/.bashrc"
 echo "Updating bash config ${bashrc_file}"
 cp "$SCRIPT_DIR/.bashrc" "${bashrc_file}"
 
-backup_file "$inputrc_file" ".inputrc"
+backup_file "$inputrc_file" "$backup_dir/.inputrc"
 echo "Updating readline config ${inputrc_file}"
 cp "$SCRIPT_DIR/.inputrc" "${inputrc_file}"
 
@@ -71,21 +62,6 @@ if [ "$(uname -s)" = "Darwin" ]; then
 	fi
 fi
 
-prune_backups() {
-	local backups_root="$SCRIPT_DIR/backups"
-	local keep=5
-	local count=0
-	local entry
-
-	[ -d "$backups_root" ] || return 0
-	while IFS= read -r entry; do
-		count=$((count + 1))
-		if [ "$count" -gt "$keep" ]; then
-			rm -rf "$entry"
-		fi
-	done < <(find "$backups_root" -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]' | LC_ALL=C sort -r)
-}
-
-prune_backups
+prune_backups "$SCRIPT_DIR/backups"
 
 echo "Shell configuration updated. Log out and back in for GUI apps and agents to inherit the new default login shell."

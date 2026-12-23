@@ -7,6 +7,8 @@ if [ "$(uname -s)" != "Darwin" ]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/../lib/backup.sh"
 timestamp=$(date +"%Y%m%d_%H%M%S")
 backup_dir="$SCRIPT_DIR/backups/${timestamp}"
 
@@ -111,9 +113,7 @@ configure_sudo_touch_id() {
 	tmp_sudo_local=$(mktemp)
 
 	if [ -f "$sudo_local_file" ]; then
-		mkdir -p "$backup_dir"
-		echo "Creating backup of ${sudo_local_file} in ${backup_dir}"
-		cp -p "$sudo_local_file" "$backup_dir/sudo_local"
+		backup_file "$sudo_local_file" "$backup_dir/sudo_local"
 		sed -E 's/^[[:space:]]*#[[:space:]]*(auth[[:space:]]+sufficient[[:space:]]+pam_tid\.so([[:space:]].*)?)$/\1/' "$sudo_local_file" >"$tmp_sudo_local"
 		if ! grep -Eq "$pam_tid_regex" "$tmp_sudo_local"; then
 			printf '\nauth       sufficient     pam_tid.so\n' >>"$tmp_sudo_local"
@@ -138,21 +138,6 @@ restart_ui_services() {
 	done
 }
 
-prune_backups() {
-	local backups_root="$SCRIPT_DIR/backups"
-	local keep=5
-	local count=0
-	local entry
-
-	[ -d "$backups_root" ] || return 0
-	while IFS= read -r entry; do
-		count=$((count + 1))
-		if [ "$count" -gt "$keep" ]; then
-			rm -rf "$entry"
-		fi
-	done < <(find "$backups_root" -mindepth 1 -maxdepth 1 -type d -name '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]' | LC_ALL=C sort -r)
-}
-
 configure_appearance
 configure_keyboard
 configure_trackpad_and_mouse
@@ -161,7 +146,7 @@ configure_finder
 configure_dock
 configure_screenshots
 configure_sudo_touch_id
-prune_backups
+prune_backups "$SCRIPT_DIR/backups"
 restart_ui_services
 
 echo "macOS settings applied. Log out and back in for keyboard changes to take effect."
