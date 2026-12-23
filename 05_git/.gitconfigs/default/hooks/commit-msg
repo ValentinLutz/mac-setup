@@ -1,7 +1,7 @@
 #!/bin/sh
 
 autosquash_regex='^(fixup! |squash! |amend! )'
-conventional_commit_regex='^(build|chore|ci|docs|feat|fix|perf|refactor|style|test)(\([a-zA-Z0-9._/-]+\))?!?:\s.+$'
+conventional_commit_regex='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-zA-Z0-9._/-]+\))?!?:\s.+$'
 
 subject=$(head -n 1 "$1")
 
@@ -20,6 +20,7 @@ if ! printf '%s' "$subject" | grep -qE "$conventional_commit_regex"; then
   echo "  fix: fix a bug" >&2
   echo "  perf: improve performance" >&2
   echo "  refactor: refactor code" >&2
+  echo "  revert: revert a previous commit" >&2
   echo "  style: improve code style" >&2
   echo "  test: add or update tests" >&2
   exit 1
